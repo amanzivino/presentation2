@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Album Continuity — A Magnum Opus</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2309080b'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='26' fill='%23ede9e1'%3EAC%3C/text%3E%3C/svg%3E" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Space+Grotesk:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -91,6 +92,21 @@
     .ed-intro { padding: 36px 0 32px; max-width: 560px; }
     .ed-intro-label { font-size: 8.5px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
     .ed-intro-text { font-size: 14px; line-height: 1.78; color: var(--muted); }
+    .char-list { margin: 32px 0 8px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .char-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+    .char-row:last-child { border-bottom: none; }
+    .char-name { font-family: var(--font-d); font-size: 22px; font-weight: 600; color: var(--amber); line-height: 1.1; }
+    .char-role { font-size: 8px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--amberD); margin-top: 4px; }
+    .char-desc { font-size: 13px; line-height: 1.75; color: var(--muted); }
+    .char-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; background: transparent; border: none; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 16px 0; cursor: pointer; text-align: left; color: var(--text); }
+    .char-toggle:hover { background: var(--bg2); }
+    .char-toggle-title { font-family: var(--font-d); font-size: 24px; font-weight: 600; color: var(--amber); line-height: 1; }
+    .char-toggle-sub { font-size: 8px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+    .char-toggle-mark { font-size: 18px; color: var(--muted); line-height: 1; flex-shrink: 0; }
+    .map-chapter { margin-top: 42px; border-top: 1px solid var(--rule); padding-top: 30px; }
+    .map-chapter-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+    .map-chapter-title { font-family: var(--font-d); font-size: 28px; font-weight: 600; color: var(--amber); line-height: 1; }
+    .map-chapter-sub { font-size: 8.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
 
     .stage-block { }
     .stage-divider { display: flex; align-items: center; gap: 16px; padding: 20px 0; border-top: 1px solid var(--rule); }
@@ -106,12 +122,20 @@
     .track-name-link { display: inline; font-family: var(--font-d); font-size: 21px; font-weight: 600; line-height: 1.15; color: var(--text); transition: color 0.2s; border-bottom: 1px solid transparent; }
     .track-name-link:hover { color: var(--green); border-bottom-color: oklch(0.5 0.18 145 / 0.4); }
     .track-short { font-size: 13px; line-height: 1.65; color: var(--muted); margin-top: 6px; }
+    .track-actions { margin-bottom: 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .clip-btn { font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase; padding: 6px 11px; border: 1px solid var(--rule); background: transparent; color: var(--muted); cursor: pointer; font-family: var(--font-u); }
+    .clip-btn:hover:not(:disabled) { border-color: var(--amberD); color: var(--amber); background: oklch(0.68 0.15 40 / 0.08); }
+    .clip-btn.is-playing { border-color: var(--amberD); color: var(--amber); background: oklch(0.68 0.15 40 / 0.08); }
+    .clip-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .track-badge { font-size: 7.5px; letter-spacing: 0.24em; text-transform: uppercase; padding: 3px 9px; border: 1px solid var(--amberD); color: var(--amber); white-space: nowrap; margin-top: 5px; }
     .track-toggle { font-size: 14px; color: var(--faint); align-self: center; transition: color 0.2s; flex-shrink: 0; }
     .track-top:hover .track-toggle { color: var(--muted); }
 
     .track-expand { padding: 0 0 28px 64px; }
     .lyric-quote { border-left: 2px solid var(--amberD); padding: 10px 0 10px 18px; margin-bottom: 16px; }
+    .lyric-quote.is-playing { border-left-color: var(--amber); background: oklch(0.68 0.15 40 / 0.1); }
+    .lyric-hint { font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amberD); margin-bottom: 8px; }
+    .lyric-hint.is-playing { color: var(--amber); }
     .lyric-text { font-family: var(--font-d); font-size: 16px; font-style: italic; line-height: 1.55; color: oklch(0.78 0.06 50); white-space: pre-line; }
     .track-analysis { font-size: 13px; line-height: 1.75; color: var(--muted); }
 
@@ -188,63 +212,92 @@
   const sp = q => `https://open.spotify.com/search/${encodeURIComponent(q)}`;
 const st = id => `https://open.spotify.com/track/${id}`;
 
+  function toClipKey(s) {
+    return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  // Replace values with your real clip URLs.
+  const CLIP_URLS = {
+    // Kendrick
+    'sherane-a-k-a-master-splinters-daughter': '',
+    'bitch-dont-kill-my-vibe': '',
+    'backseat-freestyle': '',
+    'the-art-of-peer-pressure': '',
+    'money-trees': '',
+    'poetic-justice': '',
+    'good-kid': '',
+    'm-a-a-d-city': '',
+    'swimming-pools-drank': '',
+    'sing-about-me-im-dying-of-thirst': '',
+    'real': '',
+    'compton': '',
+    // Cortex
+    'la-rue': '',
+    'lenfant-samba': '',
+    'troupeau-bleu': '',
+    'prelude-a-go-round': '',
+    'go-round': '',
+    'chanson-dun-jour-dhiver': '',
+    'huit-octobre-1971': '',
+  };
+
   const STAGES = [
     { id:'lust', label:'LUST', tracks:[
-      { num:1, name:'Sherane a.k.a. Master Splinter\'s Daughter', spotifyQ:'Sherane Master Splinter Kendrick Lamar',
+      { num:1, name:'Sherane a.k.a. Master Splinter\'s Daughter', spotifyTrack:'https://open.spotify.com/track/7zdORPbuIBkZHCJXl9J2e5?si=91100fd1e0374ea5', spotifyQ:'Sherane Master Splinter Kendrick Lamar',
         short:'K.Dot swipes his mom\'s keys and drives down Rosecrans to see a girl he met at a party. He knows her family runs with gangs. He goes anyway.',
         lyrics:'Family history of gangbangin\' did make me skeptical\nBut not enough to stop me from gettin\' a nut\n\nSo now I\'m down Rosecrans in a Caravan\n\nI pulled up, a smile on my face, and then I see\nTwo niggas, two black hoodies, I froze as my phone rang',
         analysis:'The whole album starts here — one impulsive decision to chase a girl. When K.Dot pulls up and sees two strangers in black hoodies, his phone starts ringing with his mom\'s voicemail. He doesn\'t pick up. That unanswered call is the first thread that ties the whole story together.' },
-      { num:2, name:'Bitch, Don\'t Kill My Vibe', spotifyQ:'Bitch Dont Kill My Vibe Kendrick Lamar',
+      { num:2, name:'Bitch, Don\'t Kill My Vibe', spotifyTrack:'https://open.spotify.com/track/4Pwjz3DfvfQWV0rO2V8jyh?si=9fb965a155674704', spotifyQ:'Bitch Dont Kill My Vibe Kendrick Lamar',
         short:'K.Dot tries to hold onto himself against all the outside noise telling him who to be.',
         lyrics:'I am a sinner who\'s probably gonna sin again\nLord forgive me\n\nYou can see that my city found me\nThen put me on stages',
         analysis:'This is K.Dot pumping the brakes before everything accelerates. He knows who he is. He knows he\'s going to mess up again anyway. That honesty — "probably gonna sin again" — is the album\'s moral contract, laid out before anything bad has even happened.' },
-      { num:3, name:'Backseat Freestyle', spotifyQ:'Backseat Freestyle Kendrick Lamar',
+      { num:3, name:'Backseat Freestyle', spotifyTrack:'https://open.spotify.com/track/6fAyRZ0GHuuvSOEIOwi58N?si=5d93fcbe90e94d60', spotifyQ:'Backseat Freestyle Kendrick Lamar',
         short:'A flashback to being 16 with no cares — money, power, Compton. This is the mindset that makes everything else possible.',
         lyrics:'All my life I want money and power\nRespect my mind or die from lead shower\n\nC-O-M-P-T-O-N, my city, mobbin\' in the street',
         analysis:'This isn\'t present-day Kendrick. It\'s a memory — the reckless teenage version of him that hasn\'t learned anything yet. Compton doesn\'t just shape him; it defines him. And that\'s exactly the problem.' },
     ]},
     { id:'crime', label:'CRIME', tracks:[
-      { num:4, name:'The Art of Peer Pressure', spotifyQ:'Art of Peer Pressure Kendrick Lamar',
+      { num:4, name:'The Art of Peer Pressure', spotifyTrack:'https://open.spotify.com/track/2PieESXphabz5AkALFS08X?si=1f13e10ea186417b', spotifyQ:'Art of Peer Pressure Kendrick Lamar',
         short:'Four deep in a white Toyota, robbing a house. K.Dot doesn\'t usually do this. But tonight he\'s with the homies.',
         lyrics:'Usually I\'m drug-free, but, shit, I\'m with the homies\n\nMe and my niggas four deep in a white Toyota\nA quarter tank of gas, one pistol, an orange soda\n\nDrop K. Dot off at his mama van at the park\n\'Cause I know he tryna fuck on Sherane tonight',
         analysis:'The plan even loops back to Sherane — they\'ll drop K.Dot off at the park for her after the job. Lust and crime are running on the same track. His personal code collapses the moment the group needs it to.' },
-      { num:5, name:'Money Trees', spotifyQ:'Money Trees Kendrick Lamar',
+      { num:5, name:'Money Trees', spotifyTrack:'https://open.spotify.com/track/2HbKqm4o0w5wEeEFXm2sD4?si=755d76cdef174936', spotifyQ:'Money Trees Kendrick Lamar',
         short:'The robbery paid off. Then almost immediately: Uncle Tony gets shot at Louis Burgers on Central Ave.',
         lyrics:'Home invasion was persuasive\nFrom nine-to-five I know it\'s vacant\n\nTwo bullets in my Uncle Tony head\n\nEverybody gon\' respect the shooter\nBut the one in front of the gun lives forever',
         analysis:'That last line is doing a lot of work — it\'s a life motto AND a foreshadowing of what happens to Dave later. The city gives you one thing and takes away another in the same breath. You can\'t win here, you can only survive.' },
     ]},
     { id:'violence', label:'VIOLENCE', tracks:[
-      { num:6, name:'Poetic Justice', spotifyQ:'Poetic Justice Kendrick Lamar',
+      { num:6, name:'Poetic Justice', spotifyTrack:'https://open.spotify.com/track/1zCi4cVFqe6ja16MeGZKRN?si=d8ecf9542e124aaa', spotifyQ:'Poetic Justice Kendrick Lamar',
         short:'The Sherane situation was a setup. Her guys jump K.Dot. "Where you from?" — that\'s all it takes.',
         lyrics:'Ayy, you out here for Sherane, homie?\nI don\'t care who this nigga over here for\nIf he don\'t tell me where he from, it\'s a wrap!\n\nGet out the car \'fore I snatch you out that motherfucker',
         analysis:'The romance was never just romance. Sherane\'s neighborhood, her cousin Demetrius, her whole world — K.Dot drove straight into all of it. Desire engineered the violence.' },
-      { num:7, name:'good kid', spotifyQ:'good kid Kendrick Lamar',
+      { num:7, name:'good kid', spotifyTrack:'https://open.spotify.com/track/3903Tbix9PdoculpJLikHf?si=6922c328ce5046d1', spotifyQ:'good kid Kendrick Lamar',
         short:'After the beating, K.Dot walks home from Bible study. Someone recognizes him. Gangs come. Then police. Being a good person doesn\'t matter here.',
         lyrics:'No better picture to paint than me walkin\' from Bible study\nAnd called his homies because he had said he noticed my face\n\nWhat am I \'posed to do when the topic is red or blue\nAnd you understand that I ain\'t?',
         analysis:'This track has no profanity — and that\'s the whole point. He is literally a good kid. The city doesn\'t care. Your character means nothing when your geography has already decided who you are.' },
     ]},
     { id:'death', label:'DEATH', tracks:[
-      { num:8, name:'m.A.A.d city', spotifyQ:'maad city Kendrick Lamar',
+      { num:8, name:'m.A.A.d city', spotifyTrack:'https://open.spotify.com/track/439TlnnznSiBbQbgXiBqAd?si=f5a8824f8cf04a89', spotifyQ:'maad city Kendrick Lamar',
         short:'Compton\'s violence goes back generations. Cousin killed in \'94. A laced blunt almost kills him. Dave gets mentioned for the first time — and it doesn\'t sound good.',
         lyrics:'Man down, where you from, nigga?\nFuck who you know, where you from, my nigga?\n\nYou killed my cousin back in \'94, fuck your truce\n\nCocaine laced in marijuana\nAnd they wonder why I rarely smoke now\nImagine if your first blunt had you foaming at the mouth',
         analysis:'The "where you from" chant echoes from the previous track — violence with no memory, looping forever. K.Dot didn\'t choose this city, but the city chose him. Dave is named here quietly. His death is coming.' },
-      { num:9, name:'Swimming Pools (Drank)', spotifyQ:'Swimming Pools Drank Kendrick Lamar',
+      { num:9, name:'Swimming Pools (Drank)', spotifyTrack:'https://open.spotify.com/track/3DFjTEueCBYqg7YE05eUJP?si=27da6d7b2d8c495d', spotifyQ:'Swimming Pools Drank Kendrick Lamar',
         short:'Drinking with the crew to drown it all out. Two voices in his head argue the whole time. Then the skit hits: Dave is dead.',
         lyrics:'Nigga, why you babysittin\' only two or three shots?\nI\'ma show you how to turn it up a notch\n\nOkay, now open your mind up and listen me, Kendrick\nI\'m your conscience\n\nD-, say somethin\', D-?\nThese bitch ass niggas killed my brother',
         analysis:'What sounds like a club song is actually two voices at war — one pulling him deeper in, one begging him to stop. The skit at the end lands like a gut punch. Dave is gone. Everything accelerates.' },
     ]},
     { id:'reflection', label:'REFLECTION', tracks:[
-      { num:10, name:'Sing About Me, I\'m Dying of Thirst', spotifyQ:'Sing About Me Dying of Thirst Kendrick Lamar',
+      { num:10, name:'Sing About Me, I\'m Dying of Thirst', spotifyTrack:'https://open.spotify.com/track/0sd6BRTa0O96tfEbFGhJF9?si=3b6d3bf407c84f53', spotifyQ:'Sing About Me Dying of Thirst Kendrick Lamar',
         short:'Three voices reckon with death and meaning. Dave\'s brother wants revenge. A girl wants to be seen. K.Dot closes with the same prayer that opened the album.',
         lyrics:'Lord God, I come to you a sinner\nAnd I humbly repent for my sins\n\nIf I die before your album drops,\nI hope you sing about me',
         analysis:'That opening prayer on Track 1 returns here, word for word. The whole album is the space between those two identical prayers. Dave\'s brother wants blood. A girl off the streets just wants her story told. K.Dot turns to God. Thirst — for revenge, for meaning, for escape — gets answered with baptism.' },
     ]},
     { id:'resolution', label:'RESOLUTION', tracks:[
-      { num:11, name:'Real', spotifyQ:'Real Kendrick Lamar good kid',
+      { num:11, name:'Real', spotifyTrack:'https://open.spotify.com/track/7pdCmGogZHZH3Xv7LnqVrH?si=3fc5a77416804e86', spotifyQ:'Real Kendrick Lamar good kid',
         short:'What does it actually mean to be "real"? Not the street version. His dad\'s voicemail has the answer.',
         lyrics:'What love got to do with it when you don\'t love yourself?\n\nReal is responsibility\nReal is God',
         analysis:'The family voicemails have been playing throughout the whole album — warnings, frustration, love. This is the last one. His dad strips the word "real" down to something the street would never say: love yourself, take responsibility, believe in something.' },
-      { num:12, name:'Compton', spotifyQ:'Compton Kendrick Lamar Dr Dre',
+      { num:12, name:'Compton', spotifyTrack:'https://open.spotify.com/track/6q0zsagVIiAn9zb7vqTmZi?si=1a72f13ec995413a', spotifyQ:'Compton Kendrick Lamar Dr Dre',
         short:'"Mom, I\'m finna use the van real quick." The same van. The same Compton. He made it.',
         lyrics:'Mom, I\'m finna use the van real quick\n\nCompton, ain\'t no city quite like mine',
         analysis:'The van from Track 1 comes back on the final track. Full circle. K.Dot isn\'t running from Compton — he\'s showing you what it took to survive it. Dr. Dre blesses the ascent. The story is over. The city stays.' },
@@ -252,49 +305,58 @@ const st = id => `https://open.spotify.com/track/${id}`;
   ];
 
   const CORTEX_TRACKS = [
-    { num:1, title:'La Rue', role:'Where it begins', spotifyQ:'La Rue Cortex 1975', badge:'Palette',
+    { num:1, title:'La Rue', spotifyTrack:'https://open.spotify.com/track/6lzDycd60SJ7H8y6wuESGl?si=7a0877cf8c7f461a', role:'Where it begins', spotifyQ:'La Rue Cortex 1975', badge:'Palette',
       short:'The album announces itself in the first minute. Bass, drums, electric piano, and Mireille Dalbray\'s voice floating above it all. Every track that follows lives in this exact sound.',
       full:'Jean Grevet\'s bass line locks in. Alain Gandolfi\'s drums snap and sputter. Alain Mion\'s electric piano sits underneath it all. And then Dalbray\'s voice appears — not quite singing, not quite scatting, drifting above the groove like a sound from a window you can\'t quite find. In four minutes and 27 seconds, Cortex tells you everything you need to know about what this record is going to feel like. Nothing that follows will break this spell.' },
-    { num:2, title:"L'enfant Samba", role:'Same world, different rhythm', spotifyQ:"L'enfant Samba Cortex", badge:'Range',
+    { num:2, title:"L'enfant Samba", spotifyTrack:'https://open.spotify.com/track/5uM2TbV57PabdmqUTJa1pG?si=5912810600394e28', role:'Same world, different rhythm', spotifyQ:"L'enfant Samba Cortex", badge:'Range',
       short:'A samba groove that somehow still sounds completely like Cortex. Different beat, same atmosphere.',
       full:'This is the album proving it can move. The rhythm shifts into samba territory, but the palette stays intact — the same crisp drums, the same warm piano, the same hazy feeling. Genre is just clothing. The mood underneath it never changes.' },
-    { num:4, title:'Troupeau Bleu', role:'The center of gravity', spotifyQ:'Troupeau Bleu Cortex', badge:'Anchor',
+    { num:4, title:'Troupeau Bleu', spotifyTrack:'https://open.spotify.com/track/2DTHWr5NK1igQZxctpYTA9?si=69670e79f3e64ccf', role:'The center of gravity', spotifyQ:'Troupeau Bleu Cortex', badge:'Anchor',
       short:'The title track. The emotional heart. Everything on the album orbits around this one.',
       full:'After the street-level energy of La Rue and the samba detour, Troupeau Bleu recenters you. The rhythm section locks in with a kind of soft confidence you can\'t explain — it just feels right. Dalbray drifts above it. This is the sound the whole album is trying to hold onto.' },
-    { num:5, title:'Prélude à Go Round', role:'The trick structure', spotifyQ:'Prelude Go Round Cortex', badge:'Segue',
+    { num:5, title:'Prélude à Go Round', spotifyTrack:'https://open.spotify.com/track/7qnSmz4abtOXKuYhaRYuPv?si=2aa06e67a385445e', role:'The trick structure', spotifyQ:'Prelude Go Round Cortex', badge:'Segue',
       short:'A four-minute build-up that flows directly into a 90-second piano solo. The intro is longer than the song.',
       full:'This is the album\'s clearest statement about what it\'s doing. The Prélude is complex, layered, four minutes of tension building — and then it dissolves directly into Go Round, which is barely more than a minute of gentle piano. What felt like an intro becomes the main event. The "song" is just the afterglow. Tracks don\'t end on this record. They evaporate.' },
-    { num:6, title:'Go Round', role:'The afterglow', spotifyQ:'Go Round Cortex', badge:'Motif',
+    { num:6, title:'Go Round', spotifyTrack:'https://open.spotify.com/track/3CKsKWOasAzsjlhdWk9DGs?si=3603f46d9b1c48f3', role:'The afterglow', spotifyQ:'Go Round Cortex', badge:'Motif',
       short:'A 90-second piano solo — delicate, barely there. A melody that echoes earlier tracks and shows up again later.',
       full:'This is the fragile thing the Prélude was building toward. A quiet piano figure that echoes La Rue\'s electric piano and will reappear in Chanson d\'un jour d\'hiver. It\'s the album\'s way of tying itself together — not with big callbacks or repeated hooks, but with a melody that keeps returning just quietly enough that you almost miss it.' },
-    { num:7, title:"Chanson d'un jour d'hiver", role:'The melancholic peak', spotifyQ:"Chanson d'un jour d'hiver Cortex", badge:'Peak',
+    { num:7, title:"Chanson d'un jour d'hiver", spotifyTrack:'https://open.spotify.com/track/49ECKlsOXqyNXydiNCS2Md?si=60bb0ae72b3841f7', role:'The melancholic peak', spotifyQ:"Chanson d'un jour d'hiver Cortex", badge:'Peak',
       short:'The most wistful track on the album. Even the title tells you where you are emotionally.',
       full:'"Song of a Winter\'s Day." This is the hazy, slightly sad peak the whole record has been drifting toward. Wistful and ballad-like, but the jazz-funk backbone never disappears. Dalbray\'s voice is breathy and close. This track distills everything Troupeau Bleu is doing into its purest form — and then the album keeps going, deeper.' },
-    { num:9, title:'Huit Octobre 1971', role:'The climax that holds', spotifyQ:'Huit Octobre 1971 Cortex', badge:'Limit',
+    { num:9, title:'Huit Octobre 1971', spotifyTrack:'https://open.spotify.com/track/2CsnpBAB8VQMTyPuws57ao?si=1c8b3e6c676b4183', role:'The climax that holds', spotifyQ:'Huit Octobre 1971 Cortex', badge:'Limit',
       short:'Named after Alain Mion\'s wedding anniversary. Wild tempo shifts, operatic scope — and still unmistakably Cortex.',
       full:'This is the album proving that atmospheric continuity doesn\'t mean sameness. Huit Octobre moves through distinct sections, abrupt changes, frenzied drums, Dalbray pushing her voice to its limit. And yet it never stops feeling like the same record. The color holds even when the shape bends all the way. This is what "continuity" actually means — not repetition, but a thread that doesn\'t break.' },
   ];
 
   const LOCATIONS = [
-    { id:'rosecrans', lat:33.9038, lng:-118.2210, name:'Rosecrans Ave & Central', track:'Track 01 — Sherane', body:'K.Dot drives down Rosecrans in his mom\'s van to get to Sherane\'s house. This street runs the length of the album — it\'s the route that connects lust to consequence.' },
-    { id:'gonzales', lat:33.8965, lng:-118.2244, name:'Gonzales Park', track:'Track 04 — Art of Peer Pressure', body:'After the robbery, the plan is to drop K.Dot at the park so he can go see Sherane. Lust and crime share the same geography.' },
-    { id:'central', lat:33.8920, lng:-118.2180, name:'Central Ave, Compton', track:'Track 08 — m.A.A.d city', body:'The heart of the madness. Where territorial chants loop and generations of violence have built up. "Man down, where you from?" — the city keeps asking.' },
-    { id:'louis', lat:33.8890, lng:-118.2340, name:'Louis Burgers', track:'Track 05 — Money Trees', body:'"Two bullets in my Uncle Tony\'s head." The robbery just paid off, and here\'s the bill. Louis Burgers on Central Ave.' },
-    { id:'dominguez', lat:33.8736, lng:-118.2443, name:'Near Dominguez Hills', track:'Track 06 — Poetic Justice', body:'Sherane lived near Dominguez High. K.Dot drove here for a girl. He drove into an ambush.' },
+    { id:'rosecrans', lat:33.9038, lng:-118.2210, name:'Rosecrans Ave & Central', trackNum:1, trackSong:'Sherane a.k.a. Master Splinter\'s Daughter', body:'K.Dot takes his mom\'s van down Rosecrans to see Sherane. That one drive starts everything.' },
+    { id:'gonzales', lat:33.8965, lng:-118.2244, name:'Gonzales Park', trackNum:4, trackSong:'The Art of Peer Pressure', body:'After the robbery, the plan is to drop K.Dot here so he can still see Sherane. Desire and danger are tied together.' },
+    { id:'central', lat:33.8920, lng:-118.2180, name:'Central Ave, Compton', trackNum:8, trackSong:'m.A.A.d city', body:'This is the pressure point of the album: old beefs, gang lines, and nonstop tension.' },
+    { id:'louis', lat:33.8890, lng:-118.2340, name:'Louis Burgers', trackNum:5, trackSong:'Money Trees', body:'Right after a win, the loss hits: Uncle Tony is shot. This spot shows how fast things flip.' },
+    { id:'dominguez', lat:33.8736, lng:-118.2443, name:'Near Dominguez Hills', trackNum:6, trackSong:'Poetic Justice', body:'K.Dot comes here for Sherane and walks into a setup. A love story turns into a trap.' },
+  ];
+  
+  const GKMC_CHARACTERS = [
+    { name:'K.Dot (Kendrick)', role:'Protagonist / narrator', desc:'A teenager trying to stay grounded while being pulled by desire, peer pressure, gang politics, and grief in one chaotic day.' },
+    { name:'Sherane', role:'Catalyst', desc:'The romantic target that sets the story in motion; the trip to see her leads directly into the album\'s central conflict.' },
+    { name:'Dave', role:'Friend / turning point', desc:'A close friend whose death in the skits marks the emotional breaking point and forces the story toward reflection.' },
+    { name:'Demetrius & Sherane\'s crew', role:'Antagonistic pressure', desc:'They embody neighborhood politics and retaliation, showing how quickly desire gets absorbed by territorial violence.' },
+    { name:'Kendrick\'s parents', role:'Moral anchor', desc:'Their voicemails run through the album as a grounding voice — responsibility, family, and the life outside the streets.' },
+    { name:'The Homies', role:'Social force', desc:'Not villains, but the collective pull of belonging; they repeatedly nudge K.Dot into choices he wouldn\'t make alone.' },
   ];
 
   const FRAMEWORK = {
     narrative:[
-      {lbl:'Characters', desc:'Sherane, Dave, Demetrius, family — the same people keep appearing and their fates push the story forward'},
-      {lbl:'Geography', desc:'Rosecrans, Gonzales Park, Louis Burgers — Compton isn\'t a backdrop, it\'s a character'},
-      {lbl:'Voicemails', desc:'Family calls bookend the album — warnings at the start, wisdom at the end'},
-      {lbl:'Skits', desc:'The recorded scenes between songs make the story feel like it\'s happening in real time, not being told'},
+      {lbl:'Characters', desc:'The same people keep coming back, and each one changes the story'},
+      {lbl:'Geography', desc:'Rosecrans, Gonzales Park, and Central are part of the plot, not just scenery'},
+      {lbl:'Voicemails', desc:'Family calls frame the album from warning to reflection'},
+      {lbl:'Skits', desc:'The scenes between songs make it feel like one day unfolding in real time'},
     ],
     sonic:[
-      {lbl:'Instrumental palette', desc:'Electric piano, pocket bass, crisp drums, Dalbray\'s voice — the same family of sounds on every track'},
-      {lbl:'Mood field', desc:'Late-summer Parisian melancholy — one feeling that deepens rather than changes'},
-      {lbl:'Segues & bleeds', desc:'Tracks dissolve into each other rather than ending — the Prélude to Go Round is the clearest example'},
-      {lbl:'Recurring motifs', desc:'Melodic figures that keep returning quietly — you feel the connection without being told it\'s there'},
+      {lbl:'Instrumental palette', desc:'The same core sounds show up on every track'},
+      {lbl:'Mood field', desc:'The mood stays steady and deepens as the album goes on'},
+      {lbl:'Segues & bleeds', desc:'Songs flow into each other instead of hard stopping'},
+      {lbl:'Recurring motifs', desc:'Small melodies return and tie the whole record together'},
     ],
   };
 
@@ -323,7 +385,7 @@ LOCATIONS.forEach(loc => {
             radius: 6, fillColor:'#c07830', color:'#c07830',
             weight: 1.5, opacity: 1, fillOpacity: 0.85,
           }).addTo(map);
-          m.bindTooltip(loc.name, { className:'ctip', direction:'top', offset:[0,-10] });
+          m.bindTooltip(`${loc.name} · ${loc.trackSong}`, { className:'ctip', direction:'top', offset:[0,-10] });
           m.on('click', () => onPin(loc));
         });
 
@@ -417,8 +479,11 @@ LOCATIONS.forEach(loc => {
 
   // ── TRACK ROW (Side A) ────────────────────────────────────────────────────
 
-  function TrackRow({ track, badge }) {
+  function TrackRow({ track, badge, playingClipKey, onToggleClip }) {
     const [open, setOpen] = useState(false);
+    const clipKey = toClipKey(track.name);
+    const clipUrl = CLIP_URLS[clipKey] || '';
+    const isPlaying = playingClipKey === clipKey;
     return (
       <div className="track-item">
         <div className="track-top" onClick={() => setOpen(o => !o)} aria-expanded={open}>
@@ -436,7 +501,18 @@ LOCATIONS.forEach(loc => {
         </div>
         {open && (
           <div className="track-expand">
-            <div className="lyric-quote">
+            <div className="track-actions">
+              <button
+                className={`clip-btn${isPlaying ? ' is-playing' : ''}`}
+                onClick={e => { e.stopPropagation(); onToggleClip(clipKey, clipUrl); }}
+                disabled={!clipUrl}
+                aria-label={clipUrl ? `${isPlaying ? 'Pause' : 'Play'} clip for ${track.name}` : `Clip URL missing for ${track.name}`}
+                title={clipUrl ? `${isPlaying ? 'Pause' : 'Play'} clip` : 'Add clip URL to enable audio'}
+              >
+                {clipUrl ? (isPlaying ? 'Pause Clip' : 'Play Clip') : 'Clip URL Missing'}
+              </button>
+            </div>
+            <div className={`lyric-quote${isPlaying ? ' is-playing' : ''}`}>
               <div className="lyric-text">{track.lyrics}</div>
             </div>
             <div className="track-analysis">{track.analysis}</div>
@@ -455,7 +531,7 @@ LOCATIONS.forEach(loc => {
         <div className="cortex-top" onClick={() => setOpen(o => !o)} aria-expanded={open}>
           <div className="cortex-num">{String(track.num).padStart(2,'0')}</div>
           <div>
-            <a className="cortex-name-link" href={`https://open.spotify.com/track/https://open.spotify.com/track/4Pwjz3DfvfQWV0rO2V8jyh?si=9fb965a155674704`} target="_blank" rel="noopener" onClick={e => e.stopPropagation()} aria-label={`Listen to ${track.title} on Spotify`}>
+            <a className="cortex-name-link" href={track.spotifyTrack || sp(track.spotifyQ)} target="_blank" rel="noopener" onClick={e => e.stopPropagation()} aria-label={`Listen to ${track.title} on Spotify`}>
               {track.title}
             </a>
             <div className="cortex-role">{track.role}</div>
@@ -475,6 +551,40 @@ LOCATIONS.forEach(loc => {
 
   function App() {
     const [locPanel, setLocPanel] = useState(null);
+    const [charOpen, setCharOpen] = useState(false);
+    const [playingClipKey, setPlayingClipKey] = useState('');
+    const audioRef = useRef(null);
+
+    useEffect(() => {
+      audioRef.current = new Audio();
+      const onEnded = () => setPlayingClipKey('');
+      audioRef.current.addEventListener('ended', onEnded);
+      return () => {
+        if (audioRef.current) {
+          audioRef.current.pause();
+          audioRef.current.removeEventListener('ended', onEnded);
+        }
+      };
+    }, []);
+
+    const onToggleClip = async (clipKey, clipUrl) => {
+      if (!clipUrl || !audioRef.current) return;
+      const audio = audioRef.current;
+      if (playingClipKey === clipKey) {
+        audio.pause();
+        setPlayingClipKey('');
+        return;
+      }
+      try {
+        audio.pause();
+        audio.src = clipUrl;
+        await audio.play();
+        setPlayingClipKey(clipKey);
+      } catch (e) {
+        console.warn('Clip failed to play:', e);
+        setPlayingClipKey('');
+      }
+    };
     return (
       <>
         <Nav />
@@ -482,20 +592,17 @@ LOCATIONS.forEach(loc => {
         {/* HERO */}
         <section className="hero" aria-label="Album Continuity — Introduction">
           <div>
-            <div className="hero-kicker">Magnum Opus · HUM 2020 · Album Continuity</div>
+            <div className="hero-kicker">HUM 2020 · Album Continuity · By Alexander Anzivino</div>
             <div className="hero-title" aria-label="Album Continuity">ALBUM<br />CONTINUITY</div>
             <hr className="hero-rule" />
             <p className="hero-thesis">
-              Two albums. Two completely different ways of holding together. Kendrick Lamar's <em>good kid, m.A.A.d city</em> builds a story — 
-              the same characters, the same streets, one long chain of cause and effect across twelve tracks. 
-              Cortex's <em>Troupeau Bleu</em> does something else entirely: it creates a feeling and never lets go of it, 
-              thirteen tracks that blur into one continuous mood. Both work. Both prove something about how music — 
-              and culture — holds itself together over time.
+              These albums stay connected in two different ways. Kendrick Lamar's <em>good kid, m.A.A.d city</em> follows one story with the same people and places. 
+              Cortex's <em>Troupeau Bleu</em> keeps one sound and mood from start to finish. Different approach, same result: a record that feels complete.
             </p>
           </div>
           <div className="hero-cards" role="navigation" aria-label="Album sections">
             <div className="hero-card a" onClick={() => { const el = document.getElementById('side-a'); if(el) window.scrollTo({top:el.offsetTop-60,behavior:'smooth'}); }} role="link" tabIndex={0}>
-              <div className="hero-card-eye">Side A · Narrative Continuity</div>
+              <div className="hero-card-eye">Side A · Story Continuity</div>
               <div className="hero-card-title">good kid,<br />m.A.A.d city</div>
               <div className="hero-card-sub">Kendrick Lamar · 2012 · Compton, CA</div>
               <a className="spotify-album-link" href="https://open.spotify.com/album/6PBZN8cbwkqm1ERj2BGXJ1" target="_blank" rel="noopener" onClick={e => e.stopPropagation()} aria-label="Listen to good kid m.A.A.d city on Spotify">
@@ -504,7 +611,7 @@ LOCATIONS.forEach(loc => {
               <div className="hero-card-arrow">↓</div>
             </div>
             <div className="hero-card b" onClick={() => { const el = document.getElementById('side-b'); if(el) window.scrollTo({top:el.offsetTop-60,behavior:'smooth'}); }} role="link" tabIndex={0}>
-              <div className="hero-card-eye">Side B · Sonic Continuity</div>
+              <div className="hero-card-eye">Side B · Sound Continuity</div>
               <div className="hero-card-title">Troupeau Bleu</div>
               <div className="hero-card-sub">Cortex · 1975 · Paris, France</div>
               <a className="spotify-album-link" href="https://open.spotify.com/album/74DOWHisu2jlFvPid9YTGB" target="_blank" rel="noopener" onClick={e => e.stopPropagation()} aria-label="Search for Troupeau Bleu on Spotify">
@@ -520,38 +627,47 @@ LOCATIONS.forEach(loc => {
           <div className="sec-head">
             <div className="sec-title a">good kid,<br />m.A.A.d city</div>
             <div className="sec-right">
-              <span className="sec-label">Side A · Narrative Continuity</span>
+              <span className="sec-label">Side A · Story Continuity</span>
               <span className="sec-meta">Kendrick Lamar · Compton, CA · 2012</span>
               <a className="spotify-album-link" href="https://open.spotify.com/album/6PBZN8cbwkqm1ERj2BGXJ1" target="_blank" rel="noopener" aria-label="Listen to the full album on Spotify">♫ Full Album</a>
             </div>
           </div>
 
-          <ComptonMap onPin={setLocPanel} />
-
-          {locPanel ? (
-            <div className="loc-panel" role="region" aria-label={`Location: ${locPanel.name}`}>
-              <div className="loc-n">{String(LOCATIONS.findIndex(l=>l.id===locPanel.id)+1).padStart(2,'0')}</div>
-              <div>
-                <div className="loc-name">{locPanel.name}</div>
-                <div className="loc-track">{locPanel.track}</div>
-                <div className="loc-body">{locPanel.body}</div>
-                <button style={{ marginTop:12, fontSize:'9px', letterSpacing:'0.18em', textTransform:'uppercase', color:'var(--muted)', background:'none', border:'none', fontFamily:'var(--font-u)', cursor:'pointer' }}
-                  onClick={() => setLocPanel(null)}>Close ×</button>
-              </div>
-            </div>
-          ) : (
-            <div className="loc-hint" aria-live="polite">Click a pin to explore Compton's locations in the album</div>
-          )}
-
           <div className="editorial">
             <div className="ed-intro">
               <div className="ed-intro-label">Track by Track — Chain Reaction</div>
               <div className="ed-intro-text">
-                The album follows one day in Compton — lust leads to crime leads to violence leads to death. 
-                Each song connects to the next through the same characters, the same streets, and the same voicemails 
-                from K.Dot's family that he keeps not answering. Click any track to read the lyrics and analysis.
-                Click the song name to open it in Spotify.
+                The album follows one day in Compton: one choice leads to the next. 
+                The same people, streets, and voicemails keep pulling the story forward.
+                Click a track to expand it, or click the title to open Spotify.
               </div>
+            </div>
+            <div style={{ marginTop:'0' }}>
+              <button
+                className="char-toggle"
+                onClick={() => setCharOpen(o => !o)}
+                aria-expanded={charOpen}
+                aria-controls="gkmc-character-list"
+              >
+                <div>
+                  <div className="char-toggle-title">Character List</div>
+                  <div className="char-toggle-sub">The People In The Album</div>
+                </div>
+                <div className="char-toggle-mark" aria-hidden="true">{charOpen ? '−' : '+'}</div>
+              </button>
+              {charOpen && (
+                <div id="gkmc-character-list" className="char-list" role="list" aria-label="Key characters in good kid m.A.A.d city">
+                  {GKMC_CHARACTERS.map(char => (
+                    <div key={char.name} className="char-row" role="listitem">
+                      <div>
+                        <div className="char-name">{char.name}</div>
+                        <div className="char-role">{char.role}</div>
+                      </div>
+                      <div className="char-desc">{char.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
             {STAGES.map((stage, si) => (
               <div key={stage.id} className="stage-block" role="group" aria-label={`Stage: ${stage.label}`}>
@@ -560,9 +676,31 @@ LOCATIONS.forEach(loc => {
                   <span className="stage-divider-name">{stage.label}</span>
                   <div className="stage-divider-line" />
                 </div>
-                {stage.tracks.map(t => <TrackRow key={t.num} track={t} badge={stage.label} />)}
+                {stage.tracks.map(t => <TrackRow key={t.num} track={t} badge={stage.label} playingClipKey={playingClipKey} onToggleClip={onToggleClip} />)}
               </div>
             ))}
+
+            <div className="map-chapter" aria-label="Compton Atlas">
+              <div className="map-chapter-head">
+                <div className="map-chapter-title">Compton Atlas</div>
+                <div className="map-chapter-sub">Geography Behind The Story</div>
+              </div>
+              <ComptonMap onPin={setLocPanel} />
+              {locPanel ? (
+                <div className="loc-panel" role="region" aria-label={`Location: ${locPanel.name}`}>
+                  <div className="loc-n">{String(locPanel.trackNum).padStart(2,'0')}</div>
+                  <div>
+                    <div className="loc-name">{locPanel.name}</div>
+                    <div className="loc-track">{`Track ${String(locPanel.trackNum).padStart(2,'0')} — ${locPanel.trackSong}`}</div>
+                    <div className="loc-body">{locPanel.body}</div>
+                    <button style={{ marginTop:12, fontSize:'9px', letterSpacing:'0.18em', textTransform:'uppercase', color:'var(--muted)', background:'none', border:'none', fontFamily:'var(--font-u)', cursor:'pointer' }}
+                      onClick={() => setLocPanel(null)}>Close ×</button>
+                  </div>
+                </div>
+              ) : (
+                <div className="loc-hint" aria-live="polite">Click a pin to see where each key moment happens</div>
+              )}
+            </div>
           </div>
         </section>
 
@@ -571,7 +709,7 @@ LOCATIONS.forEach(loc => {
           <div className="sec-head">
             <div className="sec-title b">Troupeau Bleu</div>
             <div className="sec-right">
-              <span className="sec-label">Side B · Sonic Continuity</span>
+              <span className="sec-label">Side B · Sound Continuity</span>
               <span className="sec-meta">Cortex · Paris · 1975</span>
               <a className="spotify-album-link" href="https://open.spotify.com/album/74DOWHisu2jlFvPid9YTGB" target="_blank" rel="noopener" aria-label="Search for Troupeau Bleu on Spotify">♫ Find on Spotify</a>
             </div>
@@ -588,7 +726,7 @@ LOCATIONS.forEach(loc => {
 
           <div style={{ padding:'24px 40px 8px' }}>
             <div className="ed-intro-label" style={{ fontSize:'8.5px', letterSpacing:'0.28em', textTransform:'uppercase', color:'var(--muted)' }}>
-              Key Tracks — Click to expand · Click the title to open in Spotify
+              Key Tracks — Click to expand, click title for Spotify
             </div>
           </div>
           {CORTEX_TRACKS.map(t => <CortexRow key={t.num} track={t} />)}
@@ -596,20 +734,18 @@ LOCATIONS.forEach(loc => {
 
         {/* BRIDGE */}
         <section id="bridge" style={{ borderTop:'1px solid var(--rule)' }} className="bridge" aria-label="The Bridge: Cultural Continuity">
-          <div className="bridge-kicker">Thesis · Magnum Opus</div>
-          <div className="bridge-title">Two Forms,<br />One Truth</div>
+          <div className="bridge-kicker">Final Take</div>
+          <div className="bridge-title">Two Approaches,<br />One Goal</div>
           <p className="bridge-body">
-            The way a song keeps coming back to the same melody — the way a story keeps returning to the same people and places — 
-            that's not so different from how culture works. Stories, values, identities get passed down, transformed, 
-            picked up in new contexts. They bend but don't break. Both of these albums show that. 
-            One does it through plot, the other through atmosphere. The result is the same: something that holds together across time.
+            One album repeats story elements. The other repeats sound elements. 
+            Both show how art can keep a clear identity across time while still moving forward.
           </p>
 
           <div className="bridge-cols" role="comparison" aria-label="Comparison of narrative and sonic continuity">
             <div className="b-col-a">
               <div className="bridge-col-eye">Side A</div>
               <div className="bridge-col-title">good kid, m.A.A.d city</div>
-              <div className="bridge-col-mode">Story as the thread</div>
+              <div className="bridge-col-mode">Story is the thread</div>
               {FRAMEWORK.narrative.map(el => (
                 <div key={el.lbl} className="bridge-el">
                   <div className="bridge-el-lbl">{el.lbl}</div>
@@ -621,7 +757,7 @@ LOCATIONS.forEach(loc => {
             <div className="b-col-b">
               <div className="bridge-col-eye">Side B</div>
               <div className="bridge-col-title">Troupeau Bleu</div>
-              <div className="bridge-col-mode">Atmosphere as the thread</div>
+              <div className="bridge-col-mode">Sound is the thread</div>
               {FRAMEWORK.sonic.map(el => (
                 <div key={el.lbl} className="bridge-el">
                   <div className="bridge-el-lbl">{el.lbl}</div>
@@ -632,12 +768,10 @@ LOCATIONS.forEach(loc => {
           </div>
 
           <div className="bridge-coda">
-            <div className="bridge-coda-title">The Album as Cultural Memory</div>
+            <div className="bridge-coda-title">Why It Works</div>
             <div className="bridge-coda-body">
-              Kendrick builds a plot. Cortex builds a world. What they share is this: a commitment to a single thread — 
-              a story logic, a sonic color, a set of values — that holds even as everything else changes around it. 
-              That's what culture does. It keeps a thread alive through new voices, new contexts, new generations. 
-              Great albums do the same thing in 40 minutes.
+              Kendrick builds a clear plot. Cortex builds a clear atmosphere. 
+              Both stay focused on one thread from beginning to end, and that focus is what makes each album feel complete.
             </div>
           </div>
         </section>
